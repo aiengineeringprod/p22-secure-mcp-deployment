@@ -5,13 +5,14 @@ import ApiExplorer from "./ApiExplorer";
 import Controls from "./Controls";
 import Knowledge from "./Knowledge";
 import Quiz from "./Quiz";
+import BookLink from "./BookLink";
 import RequestPath from "./RequestPath";
 import TicketsAudit from "./TicketsAudit";
 import ToolConsole from "./ToolConsole";
 import type { Exchange, FixtureToken } from "./types";
 
 const workspacePages = ["Request Path", "Tool Console", "Tickets & Audit", "Controls"];
-const knowledgePages = ["About this Project", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const knowledgePages = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
 const mintOptions = [
   ["reader_valid", "Reader (tickets.read)"],
   ["writer_valid", "Writer (tickets.read, tickets.write)"],
@@ -118,7 +119,8 @@ export default function App() {
             <Knowledge page={page} module={module} setModule={setModule} />
           )}
           {page === "API Explorer" && <ApiExplorer />}
-          {page === "Check My Understanding" && <Quiz />}
+          {page === "From the Book" && <BookLink />}
+        {page === "Check My Understanding" && <Quiz />}
         </main>
       </div>
     </div>
