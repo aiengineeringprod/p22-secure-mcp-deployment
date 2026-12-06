@@ -1,5 +1,37 @@
 # Verification
 
+## Current fixture container release (2026-12-06)
+
+[Source-matched report](../../../quality/ci-checks/p22-browser-release/results.json):
+**142 backend / 16 frontend / 6 browser tests passed, zero skipped**.
+Compose configuration, runtime/test image builds, readiness, OpenAPI/Swagger,
+browser scenarios and cleanup passed. Eleven fresh README-linked screenshots
+are persisted in `docs/screenshots/`.
+
+CI requires the fixture OAuth issuer instead of inventing an API-key identity.
+Compose now explicitly allows the loopback UI hosts used by the request-path
+scenarios; the negative Origin/Host controls remain enabled. Browser checks cover
+allowed requests, scope denial, tenant tickets, menu order and seven-answer grading.
+The existing screenshot harness is a required suite hook: it verifies Origin
+denial, a successful protected MCP call, live source and at most 1px mobile overflow.
+The reader screenshot explicitly shows that audit requires `ops.read`.
+
+Initial failed-attempt reports and logs remain alongside the current report:
+the API-key assumption blocked browser execution, then the missing loopback
+scenario Host caused unexpected denials. Every owned stack and volume was removed.
+
+Repeat from this project:
+
+```bash
+python3 .github/scripts/compose_ci.py --project-id p22 --browser
+```
+
+This is an isolated working-tree fixture run, not hosted Actions, clean-checkout
+reproduction, a live identity-provider/TLS deployment, Azure or independent
+security acceptance. Existing databases were untouched.
+
+## Historical native verification
+
 ## Environment and what was run
 
 | Item | Result |

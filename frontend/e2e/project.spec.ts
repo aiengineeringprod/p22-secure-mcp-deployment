@@ -1,4 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+test.afterAll(() => {
+  execFileSync("node", [fileURLToPath(new URL("../scripts/screenshots.mjs", import.meta.url))],
+    { timeout: 120000 });
+});
 
 test("the request path animates to a scope denial for a reader closing a ticket", async ({ page }) => {
   await page.goto("/");
@@ -20,7 +27,7 @@ test("the knowledge base lists the pages in order and the quiz sits at the botto
   const labels = await page.locator(".sidebar .nav-item").allInnerTexts();
   const cleaned = labels.map((label) => label.trim());
   const kb = cleaned.indexOf("About this Project");
-  expect(cleaned.slice(kb, kb + 5)).toEqual(["About this Project", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"]);
+  expect(cleaned.slice(kb, kb + 6)).toEqual(["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"]);
   expect(cleaned[cleaned.length - 1]).toBe("Check My Understanding");
 });
 

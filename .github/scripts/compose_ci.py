@@ -66,7 +66,9 @@ def browser_environment(config: dict, project_id: str, base_url: str, screenshot
     prefix = project_id.upper()
     env[f"{prefix}_BASE_URL"] = base_url
     env[f"{prefix}_SCREENSHOT_DIR"] = str(screenshots)
-    identities = json.loads(config["services"]["api"]["environment"]["AUTH_KEYS"])
+    if config['services']['api']['environment'].get('FIXTURE_ISSUER') != 'true':
+        raise ValueError('P22 browser scenarios require the fixture issuer')
+    identities = {}
     for key, identity in identities.items():
         if identity.get("tenant_id") != "learning-lab":
             continue
